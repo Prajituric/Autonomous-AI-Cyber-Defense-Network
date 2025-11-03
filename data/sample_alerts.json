@@ -1,0 +1,81 @@
+[
+  {
+    "id": "alert-001",
+    "timestamp": "2023-06-01T10:00:15Z",
+    "source_ip": "192.168.1.100",
+    "target_ip": "10.0.0.5",
+    "attack_type": "brute_force",
+    "severity": "high",
+    "threat_score": 0.85,
+    "details": {
+      "username": "admin",
+      "attempts": 20,
+      "success": true
+    },
+    "mitre_techniques": ["T1110"],
+    "mitre_tactics": ["Credential Access"]
+  },
+  {
+    "id": "alert-002",
+    "timestamp": "2023-06-02T14:30:10Z",
+    "source_ip": "192.168.1.101",
+    "target_ip": "10.0.0.10",
+    "attack_type": "sql_injection",
+    "severity": "critical",
+    "threat_score": 0.92,
+    "details": {
+      "url": "/search",
+      "payload": "'; DROP TABLE users; --",
+      "success": false
+    },
+    "mitre_techniques": ["T1190"],
+    "mitre_tactics": ["Initial Access"]
+  },
+  {
+    "id": "alert-003",
+    "timestamp": "2023-06-03T08:15:00Z",
+    "source_ip": "192.168.1.102",
+    "target_ip": "10.0.0.1",
+    "attack_type": "port_scan",
+    "severity": "medium",
+    "threat_score": 0.65,
+    "details": {
+      "ports": [22, 23, 25, 80, 443],
+      "method": "SYN"
+    },
+    "mitre_techniques": ["T1046"],
+    "mitre_tactics": ["Discovery"]
+  },
+  {
+    "id": "alert-004",
+    "timestamp": "2023-06-04T16:45:00Z",
+    "source_ip": "10.0.0.15",
+    "target_ip": "192.168.1.103",
+    "attack_type": "data_exfiltration",
+    "severity": "high",
+    "threat_score": 0.88,
+    "details": {
+      "data_size_mb": 250,
+      "protocol": "https",
+      "destination_port": 443
+    },
+    "mitre_techniques": ["T1048"],
+    "mitre_tactics": ["Exfiltration"]
+  },
+  {
+    "id": "alert-005",
+    "timestamp": "2023-06-05T03:20:00Z",
+    "source_ip": "10.0.0.20",
+    "target_ip": "10.0.0.21",
+    "attack_type": "ransomware",
+    "severity": "critical",
+    "threat_score": 0.95,
+    "details": {
+      "files_encrypted": 150,
+      "encryption_type": "AES-256",
+      "ransom_note": true
+    },
+    "mitre_techniques": ["T1486"],
+    "mitre_tactics": ["Impact"]
+  }
+]
